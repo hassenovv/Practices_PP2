@@ -1,12 +1,13 @@
-def generator_vowel():
+def generator_vowel(list):
     vowels = 'aeiou'
-    list = []
     for i in list:
         if list[0] in vowels:
-            yield list[i]
+            yield i
    
 x = generator_vowel("apple")
 print(next(x))
+
+
 
 
 

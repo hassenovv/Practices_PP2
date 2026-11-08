@@ -1,4 +1,4 @@
-"""Reads PostgreSQL connection parameters from database.ini."""
+
 from configparser import ConfigParser
 import os
 

@@ -34,7 +34,7 @@ def create_table():
     print("Table 'phonebook' is ready.")
 
 
-# ---------- 2. Insert from CSV ----------
+
 def insert_from_csv(path=os.path.join(BASE_DIR, "contacts.csv")):
     inserted, skipped = 0, 0
     with get_connection() as conn:
