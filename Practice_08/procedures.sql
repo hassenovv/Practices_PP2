@@ -1,15 +1,4 @@
--- =====================================================================
--- Practice 8 — STORED PROCEDURES
--- A procedure DOES something (insert / update / delete). Call it with CALL.
--- To hand a result back, a procedure uses an INOUT parameter.
--- Run functions.sql first: these procedures use is_valid_phone().
--- =====================================================================
 
-
--- ---------------------------------------------------------------------
--- Task 2: insert a new user; if the user already exists, update the phone
---   CALL upsert_contact('Aruzhan', '+77019998877');
--- "User" = first_name, the same "username" as in Practice 7.
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE PROCEDURE upsert_contact(p_name TEXT, p_phone TEXT)
 LANGUAGE plpgsql AS $$
@@ -27,13 +16,6 @@ END;
 $$;
 
 
--- ---------------------------------------------------------------------
--- Task 3: insert many users from two lists (names and phones).
--- A loop goes through the lists; an IF checks every phone.
--- Bad rows are NOT inserted. They are collected in p_invalid and returned.
---   CALL bulk_insert_contacts(ARRAY['Ali','Bad'], ARRAY['+77001112233','12ab'], NULL);
---   → p_invalid = {"Bad: 12ab (invalid phone)"}
--- ---------------------------------------------------------------------
 CREATE OR REPLACE PROCEDURE bulk_insert_contacts(
     p_names         TEXT[],
     p_phones        TEXT[],
@@ -75,11 +57,7 @@ END;
 $$;
 
 
--- ---------------------------------------------------------------------
--- Task 5: delete contacts by username (first_name) OR by phone
---   CALL delete_contact('Timur', NULL);          -- returns how many were deleted
---   CALL delete_contact('+77074445566', NULL);
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE PROCEDURE delete_contact(
     p_value         TEXT,
     INOUT p_deleted INT DEFAULT NULL

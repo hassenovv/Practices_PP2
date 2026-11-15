@@ -1,17 +1,4 @@
--- =====================================================================
--- Practice 8 — FUNCTIONS
--- A function RETURNS something (a value or a table). Call it with SELECT.
--- Uses the phonebook table from Practice 7:
---   phonebook(id, first_name, last_name, phone UNIQUE)
--- =====================================================================
 
-
--- ---------------------------------------------------------------------
--- Helper: is this phone number valid?
--- Valid = optional "+" at the start, then 10 to 15 digits. Nothing else.
---   is_valid_phone('+77011112233')  -> true
---   is_valid_phone('12ab')          -> false
--- ---------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION is_valid_phone(p_phone TEXT)
 RETURNS BOOLEAN AS $$
 BEGIN
@@ -21,12 +8,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 
--- ---------------------------------------------------------------------
--- Task 1: return all contacts matching a pattern
--- (part of the first name, last name, or phone number)
---   SELECT * FROM search_contacts('ma');
---   SELECT * FROM search_contacts('7702');
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE FUNCTION search_contacts(p_pattern TEXT)
 RETURNS TABLE(id INT, first_name VARCHAR, last_name VARCHAR, phone VARCHAR) AS $$
 BEGIN
@@ -43,13 +25,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 
--- ---------------------------------------------------------------------
--- Task 4: return one "page" of contacts (pagination)
---   SELECT * FROM get_contacts_page(3, 0);   -- page 1: rows 1-3
---   SELECT * FROM get_contacts_page(3, 3);   -- page 2: rows 4-6
--- LIMIT  = how many rows to take
--- OFFSET = how many rows to skip first
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE FUNCTION get_contacts_page(p_limit INT, p_offset INT)
 RETURNS TABLE(id INT, first_name VARCHAR, last_name VARCHAR, phone VARCHAR) AS $$
 BEGIN
