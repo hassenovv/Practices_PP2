@@ -6,7 +6,7 @@ Put .wav / .mp3 / .ogg files in the music/ folder (sub-folders are fine).
 Run:  python main.py
 """
 from pathlib import Path
-
+import os 
 import pygame
 
 from player import MusicPlayer, format_time
@@ -26,6 +26,7 @@ def draw(screen, fonts, player):
     screen.fill(WHITE)
     screen.blit(big.render("Music Player", True, BLACK), (30, 20))
 
+
     track = player.current()
     if track is None:
         title = "(no tracks)"
@@ -35,6 +36,8 @@ def draw(screen, fonts, player):
 
     status = "PLAYING" if player.playing else "STOPPED"
     screen.blit(normal.render(status, True, GREEN if player.playing else RED), (30, 120))
+
+    
 
     # Progress bar: grey background, blue part = how much has been played
     length = player.length()
@@ -68,7 +71,7 @@ def main():
 
     player = MusicPlayer(HERE / "music")
 
-    # key -> what to do
+ 
     commands = {
         pygame.K_p: player.play,
         pygame.K_s: player.stop,

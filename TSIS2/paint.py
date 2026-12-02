@@ -89,7 +89,7 @@ class PaintApp:
         self.color_rects = [(pygame.Rect(200 + i * 36, 42, 30, 30), color)
                             for i, color in enumerate(COLORS)]
 
-    # ----------------------------------------------------------- settings
+    
     @property
     def brush(self):
         """Thickness in pixels for the chosen size level."""
@@ -112,7 +112,8 @@ class PaintApp:
     # ---------------------------------------------------------- keyboard
     def handle_key(self, event):
         # Ctrl+S, or Cmd+S on a Mac
-        if event.key == pygame.K_s and event.mod & (pygame.KMOD_CTRL | pygame.KMOD_META):
+        if event.key == pygame.K_o and event.mod & (pygame.KMOD_CTRL | pygame.KMOD_META):
+            pygame.image.load("")
             self.save()
             return
 
@@ -126,6 +127,7 @@ class PaintApp:
             elif event.unicode and event.unicode.isprintable():
                 self.text_buffer += event.unicode
             return
+        
 
         if event.key in SIZE_KEYS:
             self.size_level = SIZE_KEYS[event.key]
@@ -228,6 +230,8 @@ class PaintApp:
             number += 1
         pygame.image.save(self.canvas, str(path))
         self.show_message(f"Saved {path.name}")
+
+     
 
     # ----------------------------------------------------------- drawing
     def draw_button(self, rect, label, selected):
